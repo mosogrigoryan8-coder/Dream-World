@@ -3,509 +3,772 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#090b18">
-<title>Dream World AI</title>
+<title>Dream World Ultimate</title>
 <style>
 :root{
---bg:#090b18;--panel:#14182c;--panel2:#1c2140;
---text:#f7f7ff;--muted:#a5aac7;--line:#303653;
---purple:#895cff;--pink:#ed5acb;--cyan:#52d9ff;
+--bg:#090b18;--panel:#12172b;--panel2:#1b2240;
+--text:#f7f7ff;--muted:#a5aecb;--line:#303958;
+--purple:#9065ff;--pink:#e956bd;--cyan:#55d9f5;
 }
 *{box-sizing:border-box}
 body{
-margin:0;background:radial-gradient(circle at top,#25204b 0,#090b18 48%);
-color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+margin:0;background:radial-gradient(ellipse at top,#28204c,transparent 48%),var(--bg);
+color:var(--text);font-family:system-ui,-apple-system,sans-serif;
+min-height:100vh
 }
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:18px}
+button{cursor:pointer;color:white}
+.app{max-width:1100px;margin:auto;padding:0 15px 105px}
 header{
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;flex-wrap:wrap;margin-bottom:22px;
+position:sticky;top:0;z-index:10;background:#090b18ed;
+backdrop-filter:blur(18px);border-bottom:1px solid #ffffff15;
+padding:13px 15px;display:flex;align-items:center;
+justify-content:space-between;margin:0 -15px
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:.5px}
-.logo span{color:#b99aff}
-select,.field,textarea{
-background:var(--panel);color:var(--text);
-border:1px solid var(--line);border-radius:12px;padding:12px;
-width:100%;outline:none;
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.logo{
+width:42px;height:42px;border-radius:14px;
+background:linear-gradient(135deg,#8455ff,#ec54b7,#50d9f5);
+display:grid;place-items:center;font-size:23px
 }
-select{width:auto}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.nav button,.chip,.secondary{
-background:var(--panel);color:var(--text);
-border:1px solid var(--line);border-radius:12px;padding:11px 15px;
+select{
+background:var(--panel2);color:white;border:1px solid var(--line);
+border-radius:12px;padding:10px;max-width:145px
 }
-.nav button.active,.chip.active{
-background:linear-gradient(120deg,var(--purple),var(--pink));
-border-color:transparent;
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{
+margin-top:22px;padding:30px 22px;border-radius:25px;
+background:linear-gradient(125deg,#332052,#172e4c);
+border:1px solid #ffffff20;position:relative;overflow:hidden
 }
+.hero:after{
+content:"✦";position:absolute;right:20px;top:15px;
+font-size:100px;color:#ffffff12
+}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#d4bdff;font-weight:800}
+h1{
+font-size:clamp(35px,8vw,58px);line-height:1.05;margin:13px 0;
+background:linear-gradient(90deg,#fff,#c6aaff,#7de5fa);
+color:transparent;background-clip:text
+}
+.hero p{color:#c2c9e1;max-width:550px;line-height:1.6}
+.panel{
+background:linear-gradient(145deg,#171d35,#101529);
+border:1px solid var(--line);border-radius:21px;padding:18px;
+margin-top:16px;box-shadow:0 12px 40px #0002
+}
+h2{font-size:18px;margin:0 0 15px}
+.label{display:block;color:var(--muted);font-size:12px;font-weight:750;margin:17px 0 9px}
+textarea,input{
+width:100%;background:#0b1022;border:1px solid #343d60;
+border-radius:13px;color:white;padding:13px;outline:none
+}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--purple)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+background:#1b2240;border:1px solid #343c5e;
+border-radius:30px;padding:9px 12px;font-size:12px
+}
+.chip.active{background:linear-gradient(110deg,#754de4,#bb48ad);border-color:transparent}
+.primary{
+width:100%;border:0;border-radius:15px;padding:15px;
+background:linear-gradient(100deg,#7951ec,#df4eae);
+font-weight:850;margin-top:18px;font-size:15px
+}
+.secondary{
+background:#1c2340;border:1px solid #39415e;
+border-radius:11px;padding:10px 12px;font-size:12px
+}
+.note{color:var(--muted);font-size:12px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.preview{
+min-height:250px;border-radius:17px;
+background:radial-gradient(circle at center,#37316a,#171a34 65%,#0d1225);
+display:grid;place-items:center;text-align:center;padding:20px;
+border:1px dashed #4b5079
+}
+.spark{font-size:60px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:#0c1225;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.idea{background:#171d35;border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0;overflow-wrap:anywhere}
+.idea p{font-size:13px;line-height:1.5}
+.idea small{font-size:11px;color:var(--muted)}
+.idea-icon{font-size:30px}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .page{display:none}
 .page.active{display:block}
-.panel{
-background:linear-gradient(145deg,#171b32,#101426);
-border:1px solid var(--line);border-radius:20px;
-padding:20px;margin-bottom:18px;
+.empty{padding:35px 12px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);line-height:1.6}
+.nav{
+position:fixed;bottom:0;left:0;right:0;z-index:20;
+background:#090d1cf2;backdrop-filter:blur(18px);
+border-top:1px solid #ffffff18;padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+display:flex;justify-content:center
 }
-h1{font-size:clamp(28px,6vw,44px);margin:8px 0}
-h2{margin-top:0}
-.subtitle,.muted,.note{color:var(--muted);line-height:1.6}
-.field-label{display:block;margin:17px 0 8px;font-weight:bold}
-textarea{min-height:115px;resize:vertical}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:9px 12px}
-.primary{
-border:0;border-radius:14px;padding:15px 20px;
-color:white;font-weight:bold;font-size:16px;
-background:linear-gradient(110deg,var(--purple),var(--pink));
-width:100%;margin-top:20px;
+.navinner{display:flex;justify-content:space-around;width:min(680px,100%)}
+.nav button{
+border:0;background:none;color:#939bb9;border-radius:13px;
+padding:7px 8px;min-width:55px;font-size:10px
 }
-.primary:disabled{opacity:.5;cursor:wait}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:14px;
+.nav button.active{background:#30234d;color:white}
+.nav button span{display:block;font-size:20px;margin-bottom:3px}
+.setting{padding:14px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.profile{display:flex;align-items:center;gap:13px}
+.avatar{
+width:55px;height:55px;border-radius:17px;
+background:linear-gradient(130deg,#8556ed,#e64eae);
+display:grid;place-items:center;font-size:25px
 }
-.card{
-background:var(--panel);border:1px solid var(--line);
-border-radius:16px;padding:13px;overflow:hidden;
+.pro{
+background:linear-gradient(130deg,#42246a,#17445b);
+border:1px solid #9878db66;border-radius:20px;padding:22px
 }
-.ai-image{
-width:100%;display:block;border-radius:13px;
-margin-bottom:10px;object-fit:contain;background:#080b18;
+.pro h2{font-size:25px}
+.notice{padding:13px;background:#27213f;border:1px solid #574478;border-radius:13px;color:#dcd1ff;font-size:12px;line-height:1.6;margin-top:14px}
+footer{text-align:center;color:#6e7899;font-size:11px;padding:25px}
+@media(min-width:760px){
+.cards{grid-template-columns:repeat(3,1fr)}
 }
-.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.card-actions button{
-background:var(--panel2);color:white;border:1px solid var(--line);
-border-radius:9px;padding:8px 10px;
-}
-#preview{margin-top:16px}
-#preview img{width:100%;max-height:650px;object-fit:contain;border-radius:15px}
-.status{margin-top:12px;color:#cbb5ff;line-height:1.5}
-.empty{padding:30px;text-align:center;color:var(--muted)}
-.stat{font-size:25px;font-weight:bold;color:#c3a7ff}
-footer{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:500px){
-.app{padding:12px}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.hero{padding:24px 18px}
 .panel{padding:15px}
-.logo{font-size:21px}
-.nav button{flex:1}
 }
 </style>
 </head>
 <body>
 <div class="app">
+
 <header>
-  <div class="logo">✦ DREAM <span>WORLD</span></div>
-  <select id="language" aria-label="Language">
-    <option value="en">English</option>
-    <option value="hy">Հայերեն</option>
-    <option value="ru">Русский</option>
-  </select>
+<div class="brand"><div class="logo">✦</div>Dream World</div>
+<select id="language" aria-label="Language"></select>
 </header>
 
-<div class="nav">
-  <button class="active" data-page="home" data-i="home">Home</button>
-  <button data-page="gallery" data-i="gallery">Gallery</button>
-  <button data-page="favorites" data-i="favorites">Favorites</button>
-  <button data-page="profile" data-i="profile">Profile</button>
-  <button data-page="settings" data-i="settings">Settings</button>
+<main>
+<section class="hero">
+<div class="eyebrow">✦ DREAM WORLD AI STUDIO</div>
+<h1>Imagine.<br>Create.<br>Discover.</h1>
+<p data-t="subtitle"></p>
+</section>
+
+<div class="page active" id="home">
+<div class="grid">
+
+<div class="panel">
+<h2 data-t="create"></h2>
+<label class="label" data-t="prompt"></label>
+<textarea id="prompt" maxlength="1500"></textarea>
+<div class="row" style="margin-top:8px">
+<span class="note" data-t="promptHint"></span>
+<span class="note" id="charCount">0/1500</span>
 </div>
 
-<section class="page active" id="home">
-  <div class="panel">
-    <p class="note">✦ AI IMAGE GENERATOR</p>
-    <h1 data-i="title">Create your dream world.</h1>
-    <p class="subtitle" data-i="subtitle">Turn your imagination into beautiful AI images.</p>
-
-    <label class="field-label" data-i="promptLabel">Describe your image</label>
-    <textarea id="prompt" data-placeholder="promptHint" placeholder="A futuristic city in the clouds..."></textarea>
-
-    <label class="field-label" data-i="styleLabel">Choose a style</label>
-    <div class="chips" id="styles">
-      <button class="chip active" data-style="realistic" data-i="realistic">Realistic</button>
-      <button class="chip" data-style="fantasy" data-i="fantasy">Fantasy</button>
-      <button class="chip" data-style="anime" data-i="anime">Anime</button>
-      <button class="chip" data-style="cinematic" data-i="cinematic">Cinematic</button>
-      <button class="chip" data-style="threeD" data-i="threeD">3D</button>
-      <button class="chip" data-style="cyberpunk" data-i="cyberpunk">Cyberpunk</button>
-      <button class="chip" data-style="watercolor" data-i="watercolor">Watercolor</button>
-      <button class="chip" data-style="oil" data-i="oil">Oil painting</button>
-      <button class="chip" data-style="pixel" data-i="pixel">Pixel art</button>
-      <button class="chip" data-style="surreal" data-i="surreal">Surreal</button>
-      <button class="chip" data-style="portrait" data-i="portrait">Portrait</button>
-      <button class="chip" data-style="architecture" data-i="architecture">Architecture</button>
-      <button class="chip" data-style="nature" data-i="nature">Nature</button>
-      <button class="chip" data-style="minimal" data-i="minimal">Minimal</button>
-      <button class="chip" data-style="scifi" data-i="scifi">Sci-Fi</button>
-      <button class="chip" data-style="digital" data-i="digital">Digital art</button>
-      <button class="chip" data-style="steampunk" data-i="steampunk">Steampunk</button>
-      <button class="chip" data-style="abstract" data-i="abstract">Abstract</button>
-    </div>
-
-    <label class="field-label" data-i="ratioLabel">Image format</label>
-    <select id="ratio" class="field">
-      <option value="1:1">1:1 — Square</option>
-      <option value="9:16">9:16 — Story</option>
-      <option value="16:9">16:9 — Landscape</option>
-      <option value="4:5">4:5 — Portrait</option>
-    </select>
-
-    <label class="field-label" data-i="qualityLabel">Quality</label>
-    <select id="quality" class="field">
-      <option value="HD">HD</option>
-      <option value="Ultra HD">Ultra HD</option>
-    </select>
-
-    <button class="primary" id="generate" data-i="generate">✦ Generate AI Image</button>
-    <div class="status" id="aiStatus"></div>
-    <div id="preview"></div>
-    <p class="note" data-i="limitNote">Free AI service: availability and generation speed may vary. Usually one image per 45 seconds per IP.</p>
-  </div>
-</section>
-
-<section class="page" id="gallery">
-  <div class="panel">
-    <h2 data-i="gallery">Gallery</h2>
-    <input class="field" id="search" data-placeholder="searchHint" placeholder="Search images...">
-  </div>
-  <div class="grid" id="galleryList"></div>
-</section>
-
-<section class="page" id="favorites">
-  <div class="panel"><h2 data-i="favorites">Favorites</h2></div>
-  <div class="grid" id="favoriteList"></div>
-</section>
-
-<section class="page" id="profile">
-  <div class="panel">
-    <h2 data-i="profile">Profile</h2>
-    <label class="field-label" data-i="yourName">Your name</label>
-    <input class="field" id="username" placeholder="Dreamer">
-    <button class="primary" id="saveName" data-i="save">Save</button>
-    <p class="note" id="profileMessage"></p>
-    <div class="grid">
-      <div class="card"><div class="stat" id="totalImages">0</div><span data-i="created">Images created</span></div>
-      <div class="card"><div class="stat" id="totalFavorites">0</div><span data-i="saved">Favorites</span></div>
-    </div>
-    <button class="secondary" id="exportData" data-i="export">Export backup</button>
-    <button class="secondary" id="importButton" data-i="import">Import backup</button>
-    <input type="file" id="importFile" accept=".json,application/json" hidden>
-  </div>
-</section>
-
-<section class="page" id="settings">
-  <div class="panel">
-    <h2 data-i="settings">Settings</h2>
-    <p data-i="settingsText">Your images and favorites are saved on this device.</p>
-    <button class="secondary" id="clearData" data-i="clear">Delete all local images</button>
-    <p class="note">Dream World AI · Version 1.0</p>
-    <p class="note" data-i="pro">PRO — Coming in the future.</p>
-  </div>
-</section>
-
-<footer>✦ Dream World — A futuristic world beyond imagination.</footer>
+<label class="label" data-t="templates"></label>
+<div class="chips" id="templates">
+<button class="chip" data-template="1">🏰</button>
+<button class="chip" data-template="2">🌃</button>
+<button class="chip" data-template="3">🚀</button>
+<button class="chip" data-template="4">🌲</button>
+<button class="chip" data-template="5">🌊</button>
+<button class="chip" data-template="6">🏝️</button>
 </div>
+
+<label class="label" data-t="style"></label>
+<div class="chips" id="styles"></div>
+
+<label class="label" data-t="quality"></label>
+<div class="chips" id="qualities">
+<button class="chip active" data-value="HD">HD</button>
+<button class="chip" data-value="Ultra HD">Ultra HD</button>
+</div>
+
+<label class="label" data-t="ratio"></label>
+<div class="chips" id="ratios">
+<button class="chip active" data-value="1:1">1:1</button>
+<button class="chip" data-value="9:16">9:16</button>
+<button class="chip" data-value="16:9">16:9</button>
+<button class="chip" data-value="4:5">4:5</button>
+</div>
+
+<label class="label" data-t="count"></label>
+<div class="chips" id="counts">
+<button class="chip active" data-value="1">1</button>
+<button class="chip" data-value="2">2</button>
+<button class="chip" data-value="4">4</button>
+</div>
+
+<button class="primary" id="generate" data-t="generate"></button>
+<p class="note" data-t="backendNote"></p>
+</div>
+
+<div>
+<div class="panel">
+<h2 data-t="preview"></h2>
+<div class="preview" id="preview">
+<div><div class="spark">✧</div><b data-t="emptyPreview"></b><p class="note" data-t="previewText"></p></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="total">0</b><span data-t="saved"></span></div>
+<div class="stat"><b id="favs">0</b><span data-t="favorites"></span></div>
+<div class="stat"><b>15+</b><span data-t="stylesCount"></span></div>
+</div>
+</div>
+<div class="panel">
+<h2 data-t="quick"></h2>
+<p class="note" data-t="quickText"></p>
+<button class="secondary" id="clearPrompt" data-t="clearPrompt"></button>
+<button class="secondary" id="copyPrompt" data-t="copy"></button>
+</div>
+</div>
+</div>
+
+<div class="sectionhead"><h2 data-t="ideas"></h2>✦</div>
+<div class="cards" id="ideas"></div>
+</div>
+
+<div class="page" id="gallery">
+<div class="sectionhead"><h2 data-t="gallery"></h2></div>
+<input id="search" type="search" data-placeholder="search" style="margin-bottom:14px">
+<div id="galleryItems"></div>
+</div>
+
+<div class="page" id="favorites">
+<div class="sectionhead"><h2 data-t="favorites"></h2></div>
+<div id="favoriteItems"></div>
+</div>
+
+<div class="page" id="profile">
+<div class="sectionhead"><h2 data-t="profile"></h2></div>
+<div class="panel">
+<div class="profile">
+<div class="avatar">👤</div>
+<div><b id="profileName">Guest</b><p class="note" data-t="guest"></p></div>
+</div>
+<label class="label" data-t="name"></label>
+<input id="name" maxlength="30">
+<button class="primary" id="saveName" data-t="save"></button>
+</div>
+<div class="pro">
+<div class="eyebrow">✦ DREAM BIGGER</div>
+<h2>Dream World PRO</h2>
+<p data-t="proText"></p>
+<button class="secondary" disabled data-t="coming"></button>
+</div>
+<p class="note" data-t="proNote"></p>
+</div>
+
+<div class="page" id="settings">
+<div class="sectionhead"><h2 data-t="settings"></h2></div>
+<div class="panel">
+<div class="setting">
+<div class="row"><b data-t="language"></b>
+<select id="language2"></select></div>
+</div>
+<div class="setting">
+<b data-t="storage"></b>
+<p class="note" data-t="storageNote"></p>
+</div>
+<div class="setting">
+<b data-t="export"></b>
+<p class="note" data-t="exportNote"></p>
+<button class="secondary" id="exportData" data-t="exportButton"></button>
+</div>
+<div class="setting">
+<b data-t="import"></b>
+<p class="note" data-t="importNote"></p>
+<input type="file" id="importFile" accept=".json,application/json">
+</div>
+<div class="setting">
+<b data-t="danger"></b>
+<p class="note" data-t="dangerNote"></p>
+<button class="secondary" id="clearData" data-t="clearData"></button>
+</div>
+<div class="setting">
+<b data-t="about"></b>
+<p class="note">Dream World · A futuristic world beyond imagination.</p>
+</div>
+</div>
+</div>
+
+</main>
+<footer>Dream World Ultimate · 2026</footer>
+</div>
+
+<nav class="nav">
+<div class="navinner">
+<button class="active" data-page="home"><span>✦</span><i data-t="navHome"></i></button>
+<button data-page="gallery"><span>▦</span><i data-t="navGallery"></i></button>
+<button data-page="favorites"><span>♡</span><i data-t="navFavorites"></i></button>
+<button data-page="profile"><span>◉</span><i data-t="navProfile"></i></button>
+<button data-page="settings"><span>⚙</span><i data-t="navSettings"></i></button>
+</div>
+</nav>
 
 <script>
-const translations={
+"use strict";
+
+const T={
 en:{
-home:"Home",gallery:"Gallery",favorites:"Favorites",profile:"Profile",settings:"Settings",
-title:"Create your dream world.",subtitle:"Turn your imagination into beautiful AI images.",
-promptLabel:"Describe your image",promptHint:"A futuristic city in the clouds...",
-styleLabel:"Choose a style",ratioLabel:"Image format",qualityLabel:"Quality",
-generate:"✦ Generate AI Image",limitNote:"Free AI service: availability and generation speed may vary. Usually one image per 45 seconds per IP.",
-searchHint:"Search images...",yourName:"Your name",save:"Save",created:"Images created",saved:"Favorites",
-export:"Export backup",import:"Import backup",settingsText:"Your images and favorites are saved on this device.",
-clear:"Delete all local images",pro:"PRO — Coming in the future.",
-realistic:"Realistic",fantasy:"Fantasy",anime:"Anime",cinematic:"Cinematic",threeD:"3D",cyberpunk:"Cyberpunk",
-watercolor:"Watercolor",oil:"Oil painting",pixel:"Pixel art",surreal:"Surreal",portrait:"Portrait",
-architecture:"Architecture",nature:"Nature",minimal:"Minimal",scifi:"Sci-Fi",digital:"Digital art",
-steampunk:"Steampunk",abstract:"Abstract",need:"Please describe your image.",loading:"✦ Creating your image...",
-success:"✦ Your image is ready!",failed:"Image creation failed. Please try again later.",
-wait:"Please wait before generating another image.",empty:"No images yet.",noFavorites:"No favorites yet.",
-favorite:"♡ Favorite",unfavorite:"♥ Favorited",delete:"Delete",copy:"Copy prompt",copied:"Prompt copied!",
-savedName:"Name saved!",confirmClear:"Delete all saved images?",backupDone:"Backup downloaded.",
-importDone:"Backup imported successfully.",importFail:"Could not import this backup."
+subtitle:"A futuristic world beyond imagination. Turn your imagination into creative projects.",
+create:"Create your dream",prompt:"Describe your image",
+promptHint:"Be as detailed as you like.",
+templates:"Quick ideas",style:"Choose a style",
+quality:"Image quality",ratio:"Image format",count:"Number of images",
+generate:"✦ Save creative project",preview:"Creative preview",
+emptyPreview:"Your imagination starts here",
+previewText:"Your projects will appear here.",
+saved:"Projects",favorites:"Favorites",stylesCount:"Styles",
+quick:"Creative tools",quickText:"Prepare your description and save it as a project.",
+clearPrompt:"Clear description",copy:"Copy description",
+ideas:"Inspiration",gallery:"My Gallery",profile:"Profile",
+guest:"Personal creative space",name:"Display name",save:"Save profile",
+proText:"Future premium features: more styles, advanced generation and extra tools.",
+coming:"Coming soon",proNote:"No payment is collected in this version.",
+settings:"Settings",language:"App language",storage:"Local storage",
+storageNote:"Your projects are saved in this browser on this device.",
+export:"Backup",exportNote:"Save a copy of your projects as a JSON file.",
+exportButton:"Export projects",import:"Restore backup",
+importNote:"Choose a Dream World JSON backup.",
+danger:"Danger zone",dangerNote:"This will delete all saved projects.",
+clearData:"Delete all projects",about:"About",
+navHome:"Home",navGallery:"Gallery",navFavorites:"Saved",
+navProfile:"Profile",navSettings:"Settings",
+search:"Search projects...",empty:"Nothing here yet.",
+need:"Please describe your image first.",
+savedAlert:"Your creative project was saved!",
+backendNote:"This version saves projects. Real AI image generation requires a secure backend and an AI service.",
+deleted:"Project deleted.",favAdded:"Favorites updated.",
+profileSaved:"Profile saved.",cleared:"All projects deleted.",
+idea1:"A magical castle floating above the clouds",
+idea2:"A futuristic neon city at night",
+idea3:"An astronaut exploring a mysterious planet",
+idea4:"An enchanted forest with glowing rivers",
+idea5:"A transparent ocean beneath two moons",
+idea6:"A beautiful floating island",
+fantasy:"Fantasy",realistic:"Realistic",anime:"Anime",
+cinematic:"Cinematic",threeD:"3D Render",cyberpunk:"Cyberpunk",
+watercolor:"Watercolor",oil:"Oil Painting",pixel:"Pixel Art",
+surreal:"Surrealism",portrait:"Portrait",architecture:"Architecture",
+nature:"Nature",minimal:"Minimalism",scifi:"Science Fiction",
+digital:"Digital Art",steampunk:"Steampunk",abstract:"Abstract",
+savedIdea:"Saved project",remove:"Delete",heart:"Favorite",
+noSearch:"No matching projects.",exportDone:"Backup exported.",
+importDone:"Backup imported.",importError:"Invalid backup file.",
+confirm:"Delete all projects?",copied:"Copied!",
+promptEnhance:"Describe your idea in more detail."
 },
 hy:{
-home:"Գլխավոր",gallery:"Պատկերասրահ",favorites:"Սիրվածներ",profile:"Պրոֆիլ",settings:"Կարգավորումներ",
-title:"Ստեղծիր քո երազանքների աշխարհը։",subtitle:"Քո երևակայությունը վերածիր գեղեցիկ AI նկարների։",
-promptLabel:"Նկարագրիր նկարը",promptHint:"Ապագայի քաղաք՝ ամպերի մեջ...",
-styleLabel:"Ընտրիր ոճը",ratioLabel:"Նկարի ձևաչափ",qualityLabel:"Որակ",
-generate:"✦ Ստեղծել AI նկար",limitNote:"Անվճար AI ծառայություն է․ հասանելիությունն ու արագությունը կարող են փոխվել։ Սովորաբար մեկ նկար՝ 45 վայրկյանում մեկ IP հասցեի համար։",
-searchHint:"Փնտրել նկարներ...",yourName:"Քո անունը",save:"Պահպանել",created:"Ստեղծված նկարներ",saved:"Սիրվածներ",
-export:"Ներբեռնել պահուստային պատճենը",import:"Ներմուծել պահուստային պատճենը",
-settingsText:"Նկարներն ու սիրվածները պահվում են այս սարքում։",clear:"Ջնջել բոլոր նկարները",
-pro:"PRO — Ապագայում հասանելի կլինի։",
-realistic:"Իրատեսական",fantasy:"Ֆանտաստիկա",anime:"Անիմե",cinematic:"Կինեմատոգրաֆիկ",threeD:"3D",
-cyberpunk:"Կիբերպանկ",watercolor:"Ջրաներկ",oil:"Յուղաներկ",pixel:"Պիքսելային",surreal:"Սյուրռեալ",
-portrait:"Դիմանկար",architecture:"Ճարտարապետություն",nature:"Բնություն",minimal:"Մինիմալ",
-scifi:"Գիտաֆանտաստիկ",digital:"Թվային արվեստ",steampunk:"Սթիմփանկ",abstract:"Աբստրակտ",
-need:"Խնդրում եմ նկարագրիր նկարը։",loading:"✦ Նկարը ստեղծվում է...",
-success:"✦ Նկարը պատրաստ է։",failed:"Չհաջողվեց ստեղծել նկարը։ Փորձիր ավելի ուշ։",
-wait:"Հաջորդ նկարը ստեղծելուց առաջ մի փոքր սպասիր։",empty:"Դեռ նկարներ չկան։",
-noFavorites:"Դեռ սիրված նկարներ չկան։",favorite:"♡ Սիրելիների մեջ",unfavorite:"♥ Սիրված է",
-delete:"Ջնջել",copy:"Պատճենել նկարագրությունը",copied:"Նկարագրությունը պատճենվեց։",
-savedName:"Անունը պահպանվեց։",confirmClear:"Ջնջե՞լ բոլոր պահպանված նկարները։",
-backupDone:"Պահուստային պատճենը ներբեռնվեց։",importDone:"Պահուստային պատճենը ներմուծվեց։",
-importFail:"Չհաջողվեց ներմուծել պատճենը։"
+subtitle:"Ապագայի աշխարհ՝ երևակայությունից անդին։ Գաղափարներդ դարձրու ստեղծագործություններ։",
+create:"Ստեղծիր քո երազանքը",prompt:"Նկարագրիր քո նկարը",
+promptHint:"Կարող ես գրել հնարավորինս մանրամասն։",
+templates:"Պատրաստի գաղափարներ",style:"Ընտրիր նկարի ոճը",
+quality:"Նկարի որակ",ratio:"Նկարի չափսը",count:"Նկարների քանակը",
+generate:"✦ Պահպանել նախագիծը",preview:"Նախադիտում",
+emptyPreview:"Քո երևակայությունն այստեղից է սկսվում",
+previewText:"Քո նախագծերը կհայտնվեն այստեղ։",
+saved:"Նախագծեր",favorites:"Ընտրյալներ",stylesCount:"Ոճեր",
+quick:"Ստեղծագործական գործիքներ",quickText:"Պատրաստիր նկարագրությունդ և պահպանիր որպես նախագիծ։",
+clearPrompt:"Մաքրել նկարագրությունը",copy:"Պատճենել նկարագրությունը",
+ideas:"Ոգեշնչում",gallery:"Իմ պատկերասրահը",profile:"Պրոֆիլ",
+guest:"Քո ստեղծագործական տարածքը",name:"Անուն",save:"Պահպանել պրոֆիլը",
+proText:"Ապագա վճարովի հնարավորություններ՝ ավելի շատ ոճեր, առաջադեմ գեներացում և գործիքներ։",
+coming:"Շուտով",proNote:"Այս տարբերակում վճարում չի կատարվում։",
+settings:"Կարգավորումներ",language:"Հավելվածի լեզու",storage:"Տեղային պահպանում",
+storageNote:"Նախագծերդ պահպանվում են այս սարքի դիտարկչում։",
+export:"Պահուստային պատճեն",exportNote:"Պահպանիր նախագծերիդ պատճենը JSON ֆայլով։",
+exportButton:"Արտահանել նախագծերը",import:"Վերականգնել պատճենը",
+importNote:"Ընտրիր Dream World-ի JSON պահուստային ֆայլը։",
+danger:"Վտանգավոր գործողություն",dangerNote:"Սա կջնջի բոլոր պահպանված նախագծերը։",
+clearData:"Ջնջել բոլոր նախագծերը",about:"Dream World-ի մասին",
+navHome:"Գլխավոր",navGallery:"Պատկերասրահ",navFavorites:"Ընտրյալներ",
+navProfile:"Պրոֆիլ",navSettings:"Կարգավորումներ",
+search:"Որոնել նախագծերը...",empty:"Դեռ ոչինչ չկա։",
+need:"Նախ նկարագրիր քո նկարը։",
+savedAlert:"Նախագիծը հաջողությամբ պահպանվեց։",
+backendNote:"Այս տարբերակը պահպանում է նախագծերը։ Իրական AI գեներացման համար անհրաժեշտ է անվտանգ backend և AI ծառայություն։",
+deleted:"Նախագիծը ջնջվեց։",favAdded:"Ընտրյալները թարմացվեցին։",
+profileSaved:"Պրոֆիլը պահպանվեց։",cleared:"Բոլոր նախագծերը ջնջվեցին։",
+idea1:"Կախարդական ամրոց՝ ամպերի վերևում",
+idea2:"Ապագայի նեոնային քաղաք՝ գիշերով",
+idea3:"Տիեզերագնացը՝ խորհրդավոր մոլորակում",
+idea4:"Կախարդական անտառ՝ լուսավոր գետերով",
+idea5:"Թափանցիկ օվկիանոս՝ երկու լուսնի տակ",
+idea6:"Գեղեցիկ լողացող կղզի",
+fantasy:"Ֆանտաստիկ",realistic:"Իրատեսական",anime:"Անիմե",
+cinematic:"Կինեմատոգրաֆիկ",threeD:"3D պատկեր",cyberpunk:"Կիբերպանկ",
+watercolor:"Ջրաներկ",oil:"Յուղաներկ",pixel:"Պիքսելային արվեստ",
+surreal:"Սյուրռեալիզմ",portrait:"Դիմանկար",architecture:"Ճարտարապետություն",
+nature:"Բնություն",minimal:"Մինիմալիզմ",scifi:"Գիտաֆանտաստիկ",
+digital:"Թվային արվեստ",steampunk:"Սթիմփանկ",abstract:"Աբստրակտ",
+savedIdea:"Պահպանված նախագիծ",remove:"Ջնջել",heart:"Ընտրյալ",
+noSearch:"Համապատասխան նախագիծ չի գտնվել։",
+exportDone:"Պահուստային պատճենն արտահանվեց։",
+importDone:"Պահուստային պատճենը ներմուծվեց։",
+importError:"Սխալ պահուստային ֆայլ։",confirm:"Ջնջե՞լ բոլոր նախագծերը։",
+copied:"Պատճենվեց!",promptEnhance:"Ավելի մանրամասն նկարագրիր գաղափարդ։"
 },
 ru:{
-home:"Главная",gallery:"Галерея",favorites:"Избранное",profile:"Профиль",settings:"Настройки",
-title:"Создай мир своей мечты.",subtitle:"Преврати воображение в красивые AI-изображения.",
-promptLabel:"Опиши изображение",promptHint:"Футуристический город среди облаков...",
-styleLabel:"Выбери стиль",ratioLabel:"Формат изображения",qualityLabel:"Качество",
-generate:"✦ Создать AI-изображение",limitNote:"Бесплатный AI-сервис: доступность и скорость могут меняться. Обычно одно изображение раз в 45 секунд на IP.",
-searchHint:"Поиск изображений...",yourName:"Твоё имя",save:"Сохранить",created:"Создано изображений",saved:"Избранное",
-export:"Экспортировать резервную копию",import:"Импортировать резервную копию",
-settingsText:"Изображения и избранное сохраняются на этом устройстве.",
-clear:"Удалить все изображения",pro:"PRO — появится в будущем.",
-realistic:"Реализм",fantasy:"Фэнтези",anime:"Аниме",cinematic:"Кинематографический",
-threeD:"3D",cyberpunk:"Киберпанк",watercolor:"Акварель",oil:"Масляная живопись",
-pixel:"Пиксель-арт",surreal:"Сюрреализм",portrait:"Портрет",architecture:"Архитектура",
-nature:"Природа",minimal:"Минимализм",scifi:"Научная фантастика",digital:"Цифровое искусство",
-steampunk:"Стимпанк",abstract:"Абстракция",need:"Пожалуйста, опиши изображение.",
-loading:"✦ Создаём изображение...",success:"✦ Изображение готово!",
-failed:"Не удалось создать изображение. Попробуй позже.",
-wait:"Подожди немного перед созданием следующего изображения.",
-empty:"Пока нет изображений.",noFavorites:"Пока нет избранных изображений.",
-favorite:"♡ В избранное",unfavorite:"♥ В избранном",delete:"Удалить",
-copy:"Копировать описание",copied:"Описание скопировано!",savedName:"Имя сохранено!",
-confirmClear:"Удалить все сохранённые изображения?",
-backupDone:"Резервная копия загружена.",importDone:"Резервная копия импортирована.",
-importFail:"Не удалось импортировать резервную копию."
+subtitle:"Футуристический мир за пределами воображения. Превращай идеи в творческие проекты.",
+create:"Создай свою мечту",prompt:"Опиши изображение",
+promptHint:"Можешь написать максимально подробно.",
+templates:"Готовые идеи",style:"Выбери стиль",
+quality:"Качество изображения",ratio:"Формат изображения",
+count:"Количество изображений",generate:"✦ Сохранить проект",
+preview:"Предпросмотр",emptyPreview:"Твоё воображение начинается здесь",
+previewText:"Твои проекты появятся здесь.",
+saved:"Проекты",favorites:"Избранное",stylesCount:"Стили",
+quick:"Творческие инструменты",quickText:"Подготовь описание и сохрани его как проект.",
+clearPrompt:"Очистить описание",copy:"Скопировать описание",
+ideas:"Вдохновение",gallery:"Моя галерея",profile:"Профиль",
+guest:"Твоё творческое пространство",name:"Имя",save:"Сохранить профиль",
+proText:"Будущие премиум-функции: больше стилей, расширенная генерация и дополнительные инструменты.",
+coming:"Скоро",proNote:"В этой версии оплата не принимается.",
+settings:"Настройки",language:"Язык приложения",storage:"Локальное хранилище",
+storageNote:"Проекты хранятся в браузере на этом устройстве.",
+export:"Резервная копия",exportNote:"Сохрани копию проектов в формате JSON.",
+exportButton:"Экспортировать проекты",import:"Восстановить копию",
+importNote:"Выбери резервный JSON-файл Dream World.",
+danger:"Опасная зона",dangerNote:"Это удалит все сохранённые проекты.",
+clearData:"Удалить все проекты",about:"О Dream World",
+navHome:"Главная",navGallery:"Галерея",navFavorites:"Избранное",
+navProfile:"Профиль",navSettings:"Настройки",
+search:"Поиск проектов...",empty:"Пока здесь пусто.",
+need:"Сначала опиши изображение.",
+savedAlert:"Проект успешно сохранён!",
+backendNote:"Эта версия сохраняет проекты. Для настоящей AI-генерации необходимы безопасный backend и AI-сервис.",
+deleted:"Проект удалён.",favAdded:"Избранное обновлено.",
+profileSaved:"Профиль сохранён.",cleared:"Все проекты удалены.",
+idea1:"Волшебный замок над облаками",
+idea2:"Футуристический неоновый город ночью",
+idea3:"Астронавт исследует загадочную планету",
+idea4:"Зачарованный лес со светящимися реками",
+idea5:"Прозрачный океан под двумя лунами",
+idea6:"Красивый парящий остров",
+fantasy:"Фэнтези",realistic:"Реализм",anime:"Аниме",
+cinematic:"Кинематографичный",threeD:"3D-рендер",cyberpunk:"Киберпанк",
+watercolor:"Акварель",oil:"Масляная живопись",pixel:"Пиксель-арт",
+surreal:"Сюрреализм",portrait:"Портрет",architecture:"Архитектура",
+nature:"Природа",minimal:"Минимализм",scifi:"Научная фантастика",
+digital:"Цифровое искусство",steampunk:"Стимпанк",abstract:"Абстракция",
+savedIdea:"Сохранённый проект",remove:"Удалить",heart:"Избранное",
+noSearch:"Подходящих проектов не найдено.",
+exportDone:"Резервная копия экспортирована.",
+importDone:"Резервная копия импортирована.",
+importError:"Неверный файл резервной копии.",
+confirm:"Удалить все проекты?",copied:"Скопировано!",
+promptEnhance:"Опиши свою идею подробнее."
 }
 };
 
+const styles=[
+["fantasy","✨"],["realistic","📷"],["anime","🎨"],
+["cinematic","🎬"],["threeD","🧊"],["cyberpunk","🌃"],
+["watercolor","🖌️"],["oil","🖼️"],["pixel","👾"],
+["surreal","🌀"],["portrait","👤"],["architecture","🏛️"],
+["nature","🌿"],["minimal","◻️"],["scifi","🚀"],
+["digital","💠"],["steampunk","⚙️"],["abstract","🎭"]
+];
+
 const $=id=>document.getElementById(id);
-const STORAGE_KEY="dreamWorldProjectsV1";
-let items=[];
-let selectedStyle="realistic";
-let generating=false;
-let lastGeneration=0;
-let lang=localStorage.getItem("dwLanguage")||"en";
+const safeRead=(key,fallback)=>{
+try{return JSON.parse(localStorage.getItem(key))??fallback}
+catch{return fallback}
+};
 
-try{
-const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-items=Array.isArray(stored)?stored:[];
-}catch(e){items=[]}
+let lang=localStorage.getItem("dw_lang")||"en";
+if(!T[lang])lang="en";
+let items=safeRead("dw_items",[]);
+if(!Array.isArray(items))items=[];
+let selectedStyle="fantasy";
+let quality="HD",ratio="1:1",count=1;
 
-function tr(key){return translations[lang][key]||translations.en[key]||key}
-function saveItems(){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
+function tr(key){return T[lang][key]??T.en[key]??key}
+function saveItems(){localStorage.setItem("dw_items",JSON.stringify(items))}
+
+function languageOptions(){
+const options=[
+["en","English"],["hy","Հայերեն"],["ru","Русский"]
+].map(([v,n])=>`<option value="${v}">${n}</option>`).join("");
+$("language").innerHTML=options;
+$("language2").innerHTML=options;
+$("language").value=lang;
+$("language2").value=lang;
+}
+
+function applyLanguage(){
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-t]").forEach(el=>{
+el.textContent=tr(el.dataset.t);
+});
+document.querySelectorAll("[data-placeholder]").forEach(el=>{
+el.placeholder=tr(el.dataset.placeholder);
+});
+languageOptions();
+renderStyles();
+renderIdeas();
+renderLists();
+}
+
+function setLanguage(v){
+if(!T[v])return;
+lang=v;
+localStorage.setItem("dw_lang",v);
+applyLanguage();
+}
+
+$("language").onchange=e=>setLanguage(e.target.value);
+$("language2").onchange=e=>setLanguage(e.target.value);
+
+function renderStyles(){
+$("styles").innerHTML=styles.map(([key,emoji])=>
+`<button class="chip ${selectedStyle===key?"active":""}" data-style="${key}">${emoji} ${tr(key)}</button>`
+).join("");
+$("styles").querySelectorAll("button").forEach(b=>{
+b.onclick=()=>{
+selectedStyle=b.dataset.style;
+renderStyles();
+};
+});
+}
+
+function setupChips(id,callback){
+$(id).querySelectorAll("button").forEach(b=>{
+b.onclick=()=>{
+$(id).querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+callback(b.dataset.value);
+};
+});
+}
+
+setupChips("qualities",v=>quality=v);
+setupChips("ratios",v=>ratio=v);
+setupChips("counts",v=>count=Number(v));
+
+function showPage(id,button){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+$(id).classList.add("active");
+document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+button.classList.add("active");
+renderLists();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav button").forEach(b=>{
+b.onclick=()=>showPage(b.dataset.page,b);
+});
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
-function applyLanguage(){
-document.documentElement.lang=lang;
-$("language").value=lang;
-document.querySelectorAll("[data-i]").forEach(el=>{
-const key=el.dataset.i;
-if(translations[lang][key])el.textContent=tr(key);
-});
-$("prompt").placeholder=tr("promptHint");
-$("search").placeholder=tr("searchHint");
-renderLists();
-}
-function setPage(page){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-$(page).classList.add("active");
-document.querySelectorAll(".nav button").forEach(b=>{
-b.classList.toggle("active",b.dataset.page===page);
-});
-renderLists();
-}
-document.querySelectorAll(".nav button").forEach(b=>{
-b.addEventListener("click",()=>setPage(b.dataset.page));
-});
-$("language").addEventListener("change",e=>{
-lang=e.target.value;
-localStorage.setItem("dwLanguage",lang);
-applyLanguage();
-});
-$("styles").addEventListener("click",e=>{
-const button=e.target.closest("[data-style]");
-if(!button)return;
-selectedStyle=button.dataset.style;
-document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b===button));
-});
 
-const styleDescriptions={
-realistic:"photorealistic professional photography",
-fantasy:"magical fantasy digital artwork",
-anime:"beautiful detailed anime illustration",
-cinematic:"cinematic movie scene",
-threeD:"high quality 3D render",
-cyberpunk:"futuristic cyberpunk neon artwork",
-watercolor:"watercolor painting",
-oil:"classic oil painting",
-pixel:"detailed pixel art",
-surreal:"surreal dreamlike artwork",
-portrait:"professional artistic portrait",
-architecture:"beautiful architectural visualization",
-nature:"stunning nature photography",
-minimal:"clean minimalist artwork",
-scifi:"science fiction concept art",
-digital:"professional digital painting",
-steampunk:"detailed steampunk illustration",
-abstract:"modern abstract artwork"
+function renderIdeas(){
+const icons=["🏰","🌃","🚀","🌲","🌊","🏝️"];
+$("ideas").innerHTML=icons.map((icon,i)=>`
+<div class="idea">
+<div class="idea-icon">${icon}</div>
+<p>${tr("idea"+(i+1))}</p>
+<button class="secondary" data-use="${i+1}">＋</button>
+</div>`).join("");
+$("ideas").querySelectorAll("[data-use]").forEach(b=>{
+b.onclick=()=>{
+$("prompt").value=tr("idea"+b.dataset.use);
+updateChars();
+window.scrollTo({top:0,behavior:"smooth"});
 };
-
-function showStatus(message){$("aiStatus").textContent=message}
-function resetGenerateButton(){
-generating=false;
-$("generate").disabled=false;
-$("generate").textContent=tr("generate");
+});
 }
 
-async function saveProject(){
-if(generating)return;
+function updateChars(){
+$("charCount").textContent=$("prompt").value.length+"/1500";
+}
+$("prompt").addEventListener("input",updateChars);
+
+function renderLists(){
+$("total").textContent=items.length;
+$("favs").textContent=items.filter(x=>x.favorite).length;
+const search=($("search")?.value||"").toLowerCase();
+
+function card(x){
+return `<div class="idea">
+<div class="row">
+<span class="idea-icon">✦</span>
+<button class="secondary" data-fav="${escapeHTML(x.id)}">${x.favorite?"♥":"♡"}</button>
+</div>
+<p>${escapeHTML(x.prompt)}</p>
+<small>${escapeHTML(x.style)} · ${escapeHTML(x.quality)} · ${escapeHTML(x.ratio)} · ${x.count}</small>
+<div class="actions">
+<button class="secondary" data-copy="${escapeHTML(x.id)}">${tr("copy")}</button>
+<button class="secondary" data-delete="${escapeHTML(x.id)}">✕</button>
+</div>
+</div>`;
+}
+
+const filtered=items.filter(x=>x.prompt.toLowerCase().includes(search));
+$("galleryItems").innerHTML=filtered.length?
+`<div class="cards">${filtered.map(card).join("")}</div>`:
+`<div class="empty">${items.length?tr("noSearch"):tr("empty")}</div>`;
+
+const fav=items.filter(x=>x.favorite);
+$("favoriteItems").innerHTML=fav.length?
+`<div class="cards">${fav.map(card).join("")}</div>`:
+`<div class="empty">${tr("empty")}</div>`;
+
+document.querySelectorAll("[data-fav]").forEach(b=>{
+b.onclick=()=>{
+const x=items.find(x=>x.id===b.dataset.fav);
+if(x)x.favorite=!x.favorite;
+saveItems();renderLists();
+};
+});
+
+document.querySelectorAll("[data-delete]").forEach(b=>{
+b.onclick=()=>{
+items=items.filter(x=>x.id!==b.dataset.delete);
+saveItems();renderLists();
+};
+});
+
+document.querySelectorAll("[data-copy]").forEach(b=>{
+b.onclick=async()=>{
+const x=items.find(x=>x.id===b.dataset.copy);
+if(!x)return;
+try{
+await navigator.clipboard.writeText(x.prompt);
+alert(tr("copied"));
+}catch{
+$("prompt").value=x.prompt;
+updateChars();
+showHome();
+}
+};
+});
+}
+
+function showHome(){
+const b=document.querySelector('[data-page="home"]');
+showPage("home",b);
+}
+
+function saveProject(){
 const prompt=$("prompt").value.trim();
-if(!prompt){alert(tr("need"));return;}
+if(!prompt){alert(tr("need"));return}
 
-const now=Date.now();
-if(now-lastGeneration<45000){
-showStatus(tr("wait"));
-return;
-}
-
-generating=true;
-$("generate").disabled=true;
-$("generate").textContent=tr("loading");
-showStatus(tr("loading"));
-$("preview").innerHTML="";
-
-const dimensions={
-"1:1":[768,768],
-"9:16":[432,768],
-"16:9":[768,432],
-"4:5":[614,768]
-};
-const [width,height]=dimensions[$("ratio").value]||[768,768];
-const quality=$("quality").value;
-const ratio=$("ratio").value;
-const fullPrompt=prompt+", "+styleDescriptions[selectedStyle]+", highly detailed, beautiful composition";
-const seed=Math.floor(Math.random()*1000000000);
-const imageUrl="https://image.pollinations.ai/prompt/"+
-encodeURIComponent(fullPrompt)+
-"?width="+width+"&height="+height+"&seed="+seed;
-
-const image=new Image();
-image.onload=()=>{
 const project={
 id:Date.now().toString(),
 prompt,
-styleKey:selectedStyle,
 style:tr(selectedStyle),
-quality,ratio,imageUrl,
+styleKey:selectedStyle,
+quality,ratio,count,
 favorite:false,
 created:new Date().toISOString()
 };
+
 items.unshift(project);
-try{saveItems();}catch(e){}
-lastGeneration=Date.now();
+saveItems();
 renderLists();
+
 $("preview").innerHTML=`
-<div class="card">
-<img class="ai-image" src="${escapeHTML(imageUrl)}" alt="AI generated image">
-<strong>✦ Dream World AI</strong>
-<p>${escapeHTML(prompt)}</p>
-<a href="${escapeHTML(imageUrl)}" target="_blank" rel="noopener" style="color:#c8aaff">Open / Save image ↗</a>
+<div>
+<div class="spark">✦</div>
+<b>${tr("savedIdea")}</b>
+<p class="note">${escapeHTML(prompt)}</p>
+<p class="note">${tr("backendNote")}</p>
 </div>`;
-showStatus(tr("success"));
-resetGenerateButton();
-};
-image.onerror=()=>{
-showStatus(tr("failed"));
-resetGenerateButton();
-};
-image.src=imageUrl;
-}
-$("generate").addEventListener("click",saveProject);
 
-function card(x){
-return `<article class="card">
-${x.imageUrl?`<a href="${escapeHTML(x.imageUrl)}" target="_blank" rel="noopener"><img class="ai-image" src="${escapeHTML(x.imageUrl)}" alt="Dream World AI image" loading="lazy"></a>`:""}
-<strong>${escapeHTML(x.style||tr(x.styleKey))}</strong>
-<p>${escapeHTML(x.prompt)}</p>
-<p class="note">${escapeHTML(x.ratio||"")} · ${escapeHTML(x.quality||"")}</p>
-<div class="card-actions">
-<button data-action="favorite" data-id="${escapeHTML(x.id)}">${x.favorite?tr("unfavorite"):tr("favorite")}</button>
-<button data-action="copy" data-id="${escapeHTML(x.id)}">${tr("copy")}</button>
-<button data-action="delete" data-id="${escapeHTML(x.id)}">${tr("delete")}</button>
-</div>
-</article>`;
+alert(tr("savedAlert"));
 }
-function renderLists(){
-const query=($("search").value||"").toLowerCase();
-const filtered=items.filter(x=>(x.prompt||"").toLowerCase().includes(query));
-$("galleryList").innerHTML=filtered.length?filtered.map(card).join(""):`<div class="empty">${tr("empty")}</div>`;
-const favorites=items.filter(x=>x.favorite);
-$("favoriteList").innerHTML=favorites.length?favorites.map(card).join(""):`<div class="empty">${tr("noFavorites")}</div>`;
-$("totalImages").textContent=items.length;
-$("totalFavorites").textContent=favorites.length;
-}
-document.addEventListener("click",async e=>{
-const button=e.target.closest("[data-action]");
-if(!button)return;
-const id=button.dataset.id;
-const action=button.dataset.action;
-const item=items.find(x=>x.id===id);
-if(!item)return;
-if(action==="favorite"){
-item.favorite=!item.favorite;
-saveItems();renderLists();
-}else if(action==="delete"){
-items=items.filter(x=>x.id!==id);
-saveItems();renderLists();
-}else if(action==="copy"){
+
+$("generate").onclick=saveProject;
+
+$("templates").querySelectorAll("button").forEach(b=>{
+b.onclick=()=>{
+$("prompt").value=tr("idea"+b.dataset.template);
+updateChars();
+};
+});
+
+$("clearPrompt").onclick=()=>{
+$("prompt").value="";
+updateChars();
+};
+
+$("copyPrompt").onclick=async()=>{
+const value=$("prompt").value;
+if(!value)return;
 try{
-await navigator.clipboard.writeText(item.prompt);
+await navigator.clipboard.writeText(value);
 alert(tr("copied"));
-}catch(err){alert(item.prompt);}
+}catch{
+alert(value);
 }
-});
-$("search").addEventListener("input",renderLists);
+};
 
-$("saveName").addEventListener("click",()=>{
-localStorage.setItem("dwUsername",$("username").value.trim());
-$("profileMessage").textContent=tr("savedName");
-});
-$("username").value=localStorage.getItem("dwUsername")||"";
+$("search").oninput=renderLists;
 
-$("exportData").addEventListener("click",()=>{
-const data=JSON.stringify({items,username:$("username").value},null,2);
-const blob=new Blob([data],{type:"application/json"});
+$("name").value=localStorage.getItem("dw_name")||"";
+function updateProfile(){
+$("profileName").textContent=$("name").value.trim()||"Guest";
+}
+updateProfile();
+
+$("saveName").onclick=()=>{
+localStorage.setItem("dw_name",$("name").value.trim());
+updateProfile();
+alert(tr("profileSaved"));
+};
+
+$("exportData").onclick=()=>{
+const data={
+version:1,
+projects:items,
+language:lang,
+name:localStorage.getItem("dw_name")||""
+};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
 const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
-a.href=url;a.download="dream-world-backup.json";a.click();
+a.href=url;a.download="dream-world-backup.json";
+a.click();
 URL.revokeObjectURL(url);
-showStatus(tr("backupDone"));
-});
-$("importButton").addEventListener("click",()=>$("importFile").click());
-$("importFile").addEventListener("change",async e=>{
+alert(tr("exportDone"));
+};
+
+$("importFile").onchange=async e=>{
 const file=e.target.files[0];
 if(!file)return;
 try{
 const data=JSON.parse(await file.text());
-if(!Array.isArray(data.items))throw new Error("Invalid backup");
-items=data.items;
-if(typeof data.username==="string"){
-$("username").value=data.username;
-localStorage.setItem("dwUsername",data.username);
+if(!data||!Array.isArray(data.projects))throw Error();
+items=data.projects.filter(x=>x&&typeof x.prompt==="string");
+saveItems();
+renderLists();
+alert(tr("importDone"));
+}catch{
+alert(tr("importError"));
 }
-saveItems();renderLists();alert(tr("importDone"));
-}catch(err){alert(tr("importFail"));}
 e.target.value="";
-});
-$("clearData").addEventListener("click",()=>{
-if(!confirm(tr("confirmClear")))return;
-items=[];saveItems();renderLists();
-$("preview").innerHTML="";
-});
+};
+
+$("clearData").onclick=()=>{
+if(!confirm(tr("confirm")))return;
+items=[];
+saveItems();
+renderLists();
+alert(tr("cleared"));
+};
+
 applyLanguage();
+updateChars();
 </script>
 </body>
 </html>
