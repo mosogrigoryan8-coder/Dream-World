@@ -3,217 +3,308 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090713">
-<title>Dream World | WHAT IF</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>Dream World</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090713;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;position:sticky;top:0;background:#090713ed;z-index:5}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:#a875ff}
-button,select{cursor:pointer}
-select{background:#211735;color:white;border:1px solid #ffffff25;border-radius:10px;padding:9px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:17px}
-nav button,.chip{background:#191426;color:#ccc;border:1px solid #ffffff20;padding:11px 15px;border-radius:12px}
-nav button.active,.chip.active{background:#713bd755;color:white;border-color:#a875ff}
-main{max-width:850px;margin:auto;padding:30px 18px}
-.hero{text-align:center;padding:35px 0}
-.hero h1{font-size:clamp(38px,8vw,65px);line-height:1.1}
-.gradient{background:linear-gradient(90deg,#bd80ff,#559aff);background-clip:text;color:transparent}
-.hero p{color:#aaa;margin-top:15px;line-height:1.6}
-.panel{background:linear-gradient(145deg,#1b142b,#100e1c);border:1px solid #ffffff18;border-radius:22px;padding:22px;margin-bottom:20px}
-.label{font-size:13px;color:#c5a5ff;margin:20px 0 12px}
-textarea{width:100%;height:110px;background:#0b0913;border:1px solid #ffffff25;border-radius:13px;padding:14px;color:white;font-size:15px;resize:vertical}
-.options{display:flex;flex-wrap:wrap;gap:9px}
-.chip{font-size:13px}
-.primary{width:100%;padding:16px;margin-top:22px;border:0;border-radius:13px;color:white;font-weight:bold;font-size:16px;background:linear-gradient(100deg,#873df2,#397bfa)}
-.note{font-size:12px;color:#aaa;line-height:1.6;margin-top:13px}
-.page{display:none}
-.page.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.card{background:#191426;border:1px solid #ffffff18;border-radius:16px;padding:17px}
-.card h3{margin-bottom:8px}
-.card p{font-size:13px;color:#aaa;line-height:1.5}
-.big-icon{font-size:35px;margin-bottom:12px}
-.empty{text-align:center;padding:40px 15px;color:#aaa;line-height:1.8}
-.pro{background:linear-gradient(140deg,#43216e,#171c49);border:1px solid #a875ff55;border-radius:22px;padding:25px}
-.pro h2{font-size:30px;margin:10px 0}
-.pro li{margin:12px 0;color:#ddd}
-footer{text-align:center;color:#666;padding:30px;font-size:12px}
-@media(max-width:500px){.cards{grid-template-columns:1fr}.panel{padding:17px}}
+*{box-sizing:border-box}
+body{margin:0;background:#090817;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #ffffff18;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;background:linear-gradient(90deg,#a78bfa,#60a5fa);background-clip:text;color:transparent}
+select,button,input,textarea{font:inherit}
+select{background:#19172d;color:white;border:1px solid #514477;border-radius:10px;padding:10px}
+main{max-width:1100px;margin:auto;padding:35px 5%}
+.hero{text-align:center;padding:45px 10px}
+h1{font-size:clamp(34px,7vw,62px);margin:10px 0;background:linear-gradient(90deg,#c4b5fd,#60a5fa);background-clip:text;color:transparent}
+.subtitle{color:#aaa7c5;font-size:17px}
+.panel{background:#141226;border:1px solid #ffffff18;border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 12px 40px #0004}
+label{display:block;margin:15px 0 8px;color:#c9c5df}
+textarea,input{width:100%;background:#0c0b19;color:white;border:1px solid #393451;border-radius:12px;padding:14px;outline:none}
+textarea{min-height:110px;resize:vertical}
+button{border:0;border-radius:12px;padding:13px 18px;color:white;background:linear-gradient(100deg,#7c3aed,#2563eb);font-weight:bold;cursor:pointer}
+button:active{transform:scale(.98)}
+button.secondary{background:#292541}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+nav button{background:#201d36}
+nav button.active{background:linear-gradient(100deg,#7c3aed,#2563eb)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.item{background:#201d36;border:1px solid #ffffff18;border-radius:14px;padding:15px;overflow-wrap:anywhere}
+.muted{color:#aaa7c5}
+.hidden{display:none!important}
+.status{padding:13px;border-radius:12px;background:#211d39;color:#cfc6ff;margin-top:15px;line-height:1.5}
+footer{text-align:center;color:#77738e;padding:30px}
+.small{font-size:13px}
 </style>
 </head>
 <body>
 <header>
- <div>
-  <div class="logo">WHAT <span>IF</span></div>
-  <small style="color:#aaa;letter-spacing:3px">DREAM WORLD</small>
- </div>
- <select id="language" onchange="setLanguage(this.value)">
-  <option value="en">EN</option>
-  <option value="hy">ՀԱՅ</option>
-  <option value="ru">RU</option>
- </select>
+  <div class="logo">✦ DREAM WORLD</div>
+  <select id="language" aria-label="Language">
+    <option value="en">English</option>
+    <option value="hy">Հայերեն</option>
+    <option value="ru">Русский</option>
+  </select>
 </header>
 
-<nav>
- <button class="active" onclick="showPage('home',this)">Home</button>
- <button onclick="showPage('gallery',this)">Gallery</button>
- <button onclick="showPage('favorites',this)">Favorites</button>
- <button onclick="showPage('profile',this)">Profile</button>
- <button onclick="showPage('pro',this)">✦ PRO</button>
-</nav>
-
 <main>
-<section id="home" class="page active">
- <div class="hero">
-  <h1>Imagine <span class="gradient">Beyond Limits.</span></h1>
-  <p id="subtitle">A futuristic world beyond imagination.</p>
- </div>
- <div class="panel">
-  <h3 id="createTitle">✦ Create your dream</h3>
-  <div class="label" id="promptLabel">DESCRIBE YOUR IMAGE</div>
-  <textarea id="prompt" placeholder="A futuristic city floating above the clouds..."></textarea>
-  <div class="label" id="styleLabel">CHOOSE STYLE</div>
-  <div class="options" id="styles">
-   <button class="chip active">Realistic</button>
-   <button class="chip">Fantasy</button>
-   <button class="chip">3D</button>
-   <button class="chip">Anime</button>
-   <button class="chip">Cinematic</button>
-   <button class="chip">Digital Art</button>
-  </div>
-  <div class="label" id="formatLabel">IMAGE FORMAT</div>
-  <div class="options" id="formats">
-   <button class="chip active">1:1</button>
-   <button class="chip">16:9</button>
-   <button class="chip">9:16</button>
-  </div>
-  <button class="primary" onclick="generate()" id="generateBtn">✦ GENERATE IMAGE</button>
-  <p class="note" id="notice">AI service is not connected yet. Connect a secure AI backend to generate real images.</p>
- </div>
- <div class="panel">
-  <h3 id="studioTitle">✧ Your Creative Studio</h3>
-  <div class="empty">🌌<br>Dream it. Create it. Explore it.</div>
- </div>
-</section>
+  <section class="hero">
+    <div class="muted" id="eyebrow">YOUR IMAGINATION, UNLIMITED</div>
+    <h1 id="title">Dream World</h1>
+    <p class="subtitle" id="subtitle">A futuristic world beyond imagination.</p>
+  </section>
 
-<section id="gallery" class="page">
- <div class="hero"><h1>My <span class="gradient">Gallery</span></h1><p>Your saved creations.</p></div>
- <div id="galleryItems" class="cards"></div>
-</section>
+  <nav>
+    <button class="active" data-page="home" id="navHome">Home</button>
+    <button data-page="gallery" id="navGallery">Gallery</button>
+    <button data-page="favorites" id="navFavorites">Favorites</button>
+    <button data-page="profile" id="navProfile">Profile</button>
+    <button data-page="pro" id="navPro">PRO</button>
+  </nav>
 
-<section id="favorites" class="page">
- <div class="hero"><h1><span class="gradient">Favorites</span></h1><p>Your favorite ideas.</p></div>
- <div id="favoriteItems" class="cards"></div>
-</section>
+  <section id="homePage">
+    <div class="panel">
+      <h2 id="createTitle">Create your dream</h2>
+      <p class="muted" id="createDescription">Describe the image you want to imagine.</p>
 
-<section id="profile" class="page">
- <div class="hero"><h1>My <span class="gradient">Profile</span></h1></div>
- <div class="panel">
-  <div class="big-icon">👤</div>
-  <h2 id="guestTitle">Guest Mode</h2>
-  <p class="note" id="guestNote">You are exploring Dream World as a guest.</p>
-  <button class="primary" onclick="alert('Account registration will be added in a future update.')">Create Account</button>
-  <p class="note">Your saved ideas are stored on this device.</p>
- </div>
-</section>
+      <label id="promptLabel" for="prompt">Image description</label>
+      <textarea id="prompt" placeholder="A magical city in the clouds..."></textarea>
 
-<section id="pro" class="page">
- <div class="pro">
-  <div style="font-size:35px">✦ 👑</div>
-  <h2>DREAM WORLD PRO</h2>
-  <p>Imagine without limits.</p>
-  <ul>
-   <li>Higher image generation limits</li>
-   <li>Premium creative styles</li>
-   <li>High resolution images</li>
-   <li>Priority generation</li>
-   <li>Advanced creative tools</li>
-  </ul>
-  <button class="primary" onclick="alert('PRO subscription is coming soon!')">COMING SOON</button>
-  <p class="note">No payment is collected in this preview.</p>
- </div>
-</section>
+      <label id="styleLabel" for="style">Image style</label>
+      <select id="style" style="width:100%">
+        <option value="both" id="styleBoth">Both styles</option>
+        <option value="realistic" id="styleReal">Realistic</option>
+        <option value="fantasy" id="styleFantasy">Fantasy</option>
+      </select>
+
+      <div class="actions">
+        <button id="generateBtn">✦ Generate image</button>
+        <button class="secondary" id="clearBtn">Clear</button>
+      </div>
+      <div class="status" id="notice">AI image generation will be connected in a future update. You can save your ideas here for now.</div>
+    </div>
+  </section>
+
+  <section id="galleryPage" class="hidden">
+    <div class="panel">
+      <h2 id="galleryTitle">My Gallery</h2>
+      <p class="muted" id="galleryDescription">Your saved image ideas.</p>
+      <div id="galleryItems" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="favoritesPage" class="hidden">
+    <div class="panel">
+      <h2 id="favoritesTitle">Favorites</h2>
+      <p class="muted" id="favoritesDescription">Your favorite ideas.</p>
+      <div id="favoriteItems" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="profilePage" class="hidden">
+    <div class="panel">
+      <h2 id="profileTitle">Profile</h2>
+      <p id="guestText" class="muted">You are using Dream World as a guest.</p>
+      <label id="nameLabel" for="guestName">Your name</label>
+      <input id="guestName" placeholder="Enter your name">
+      <div class="actions">
+        <button id="saveProfile">Save</button>
+      </div>
+      <div class="status" id="profileStatus"></div>
+    </div>
+  </section>
+
+  <section id="proPage" class="hidden">
+    <div class="panel">
+      <h2 id="proTitle">Dream World PRO</h2>
+      <p class="muted" id="proDescription">More creative possibilities are coming soon.</p>
+      <div class="status" id="proStatus">PRO membership is not available yet.</div>
+    </div>
+  </section>
 </main>
 
-<footer>WHAT IF © 2026 · DREAM WORLD</footer>
+<footer id="footerText">Dream World · Imagine without limits</footer>
 
 <script>
-const translations={
- en:{subtitle:"A futuristic world beyond imagination.",create:"✦ Create your dream",prompt:"DESCRIBE YOUR IMAGE",style:"CHOOSE STYLE",format:"IMAGE FORMAT",generate:"✦ GENERATE IMAGE",notice:"AI service is not connected yet. Connect a secure AI backend to generate real images.",studio:"✧ Your Creative Studio",guest:"Guest Mode",guestNote:"You are exploring Dream World as a guest."},
- hy:{subtitle:"Ապագայի աշխարհ՝ երևակայությունից այն կողմ։",create:"✦ Ստեղծիր քո երազանքը",prompt:"ՆԿԱՐԱԳՐԻՐ ՔՈ ՆԿԱՐԸ",style:"ԸՆՏՐԻՐ ՈՃԸ",format:"ՆԿԱՐԻ ՉԱՓԸ",generate:"✦ ՍՏԵՂԾԵԼ ՆԿԱՐ",notice:"AI ծառայությունը դեռ միացված չէ։ Իրական նկարների համար պետք է միացնել անվտանգ AI համակարգ։",studio:"✧ Քո ստեղծագործական ստուդիան",guest:"Հյուրի ռեժիմ",guestNote:"Դու օգտագործում ես Dream World-ը առանց գրանցվելու։"},
- ru:{subtitle:"Футуристический мир за пределами воображения.",create:"✦ Создай свою мечту",prompt:"ОПИШИ СВОЁ ИЗОБРАЖЕНИЕ",style:"ВЫБЕРИ СТИЛЬ",format:"ФОРМАТ ИЗОБРАЖЕНИЯ",generate:"✦ СОЗДАТЬ ИЗОБРАЖЕНИЕ",notice:"AI-сервис пока не подключён. Для создания изображений нужно подключить безопасную AI-систему.",studio:"✧ Твоя творческая студия",guest:"Гостевой режим",guestNote:"Ты используешь Dream World без регистрации."}
+const translations = {
+en:{
+eyebrow:"YOUR IMAGINATION, UNLIMITED",title:"Dream World",
+subtitle:"A futuristic world beyond imagination.",
+home:"Home",gallery:"Gallery",favorites:"Favorites",profile:"Profile",pro:"PRO",
+createTitle:"Create your dream",createDescription:"Describe the image you want to imagine.",
+promptLabel:"Image description",placeholder:"A magical city in the clouds...",
+styleLabel:"Image style",both:"Both styles",realistic:"Realistic",fantasy:"Fantasy",
+generate:"✦ Generate image",clear:"Clear",
+notice:"AI image generation is not connected yet. You can save your ideas here for now.",
+galleryTitle:"My Gallery",galleryDescription:"Your saved image ideas.",
+favoritesTitle:"Favorites",favoritesDescription:"Your favorite ideas.",
+profileTitle:"Profile",guestText:"You are using Dream World as a guest.",
+nameLabel:"Your name",namePlaceholder:"Enter your name",save:"Save",
+profileSaved:"Your name has been saved on this device.",
+proTitle:"Dream World PRO",proDescription:"More creative possibilities are coming soon.",
+proStatus:"PRO membership is not available yet.",
+emptyGallery:"Your gallery is empty.",emptyFavorites:"You have no favorite ideas yet.",
+enterPrompt:"Please describe your image first.",saved:"Your idea has been saved to the gallery.",
+favorite:"Add to favorites",remove:"Remove",footer:"Dream World · Imagine without limits",
+idea:"Saved idea",confirmRemove:"Remove this idea?"
+},
+hy:{
+eyebrow:"ՔՈ ԵՐԵՎԱԿԱՅՈՒԹՅՈՒՆՆ ԱՆՍԱՀՄԱՆ Է",title:"Dream World",
+subtitle:"Երևակայությունից այն կողմ գտնվող ապագա աշխարհ։",
+home:"Գլխավոր",gallery:"Պատկերասրահ",favorites:"Ընտրվածներ",profile:"Պրոֆիլ",pro:"PRO",
+createTitle:"Ստեղծիր քո երազանքը",createDescription:"Նկարագրիր այն պատկերը, որը ցանկանում ես պատկերացնել։",
+promptLabel:"Նկարի նկարագրություն",placeholder:"Կախարդական քաղաք՝ ամպերի մեջ...",
+styleLabel:"Նկարի ոճը",both:"Երկու ոճերն էլ",realistic:"Իրատեսական",fantasy:"Ֆանտաստիկ",
+generate:"✦ Ստեղծել նկար",clear:"Մաքրել",
+notice:"AI նկարների ստեղծման ծառայությունը դեռ միացված չէ։ Առայժմ կարող ես այստեղ պահպանել քո գաղափարները։",
+galleryTitle:"Իմ պատկերասրահը",galleryDescription:"Քո պահպանված նկարի գաղափարները։",
+favoritesTitle:"Ընտրվածներ",favoritesDescription:"Քո սիրելի գաղափարները։",
+profileTitle:"Պրոֆիլ",guestText:"Դու օգտագործում ես Dream World-ը որպես հյուր։",
+nameLabel:"Քո անունը",namePlaceholder:"Մուտքագրիր անունդ",save:"Պահպանել",
+profileSaved:"Անունդ պահպանվել է այս սարքում։",
+proTitle:"Dream World PRO",proDescription:"Նոր ստեղծագործական հնարավորությունները շուտով հասանելի կլինեն։",
+proStatus:"PRO տարբերակը դեռ հասանելի չէ։",
+emptyGallery:"Պատկերասրահդ դեռ դատարկ է։",emptyFavorites:"Դեռ ընտրված գաղափարներ չունես։",
+enterPrompt:"Նախ նկարագրիր նկարը։",saved:"Գաղափարդ պահպանվել է պատկերասրահում։",
+favorite:"Ավելացնել ընտրվածներում",remove:"Հեռացնել",footer:"Dream World · Երևակայիր առանց սահմանների",
+idea:"Պահպանված գաղափար",confirmRemove:"Հեռացնե՞լ այս գաղափարը։"
+},
+ru:{
+eyebrow:"ТВОЁ ВООБРАЖЕНИЕ БЕЗ ГРАНИЦ",title:"Dream World",
+subtitle:"Футуристический мир за пределами воображения.",
+home:"Главная",gallery:"Галерея",favorites:"Избранное",profile:"Профиль",pro:"PRO",
+createTitle:"Создай свою мечту",createDescription:"Опиши изображение, которое хочешь представить.",
+promptLabel:"Описание изображения",placeholder:"Волшебный город среди облаков...",
+styleLabel:"Стиль изображения",both:"Оба стиля",realistic:"Реалистичный",fantasy:"Фантастический",
+generate:"✦ Создать изображение",clear:"Очистить",
+notice:"Генерация изображений с помощью ИИ пока не подключена. Пока ты можешь сохранять здесь свои идеи.",
+galleryTitle:"Моя галерея",galleryDescription:"Твои сохранённые идеи изображений.",
+favoritesTitle:"Избранное",favoritesDescription:"Твои любимые идеи.",
+profileTitle:"Профиль",guestText:"Ты используешь Dream World как гость.",
+nameLabel:"Твоё имя",namePlaceholder:"Введи своё имя",save:"Сохранить",
+profileSaved:"Твоё имя сохранено на этом устройстве.",
+proTitle:"Dream World PRO",proDescription:"Новые творческие возможности скоро появятся.",
+proStatus:"Версия PRO пока недоступна.",
+emptyGallery:"Твоя галерея пуста.",emptyFavorites:"Пока нет избранных идей.",
+enterPrompt:"Сначала опиши изображение.",saved:"Твоя идея сохранена в галерее.",
+favorite:"Добавить в избранное",remove:"Удалить",footer:"Dream World · Воображай без границ",
+idea:"Сохранённая идея",confirmRemove:"Удалить эту идею?"
+}
 };
-function setLanguage(lang){
- const t=translations[lang];
- document.getElementById('subtitle').textContent=t.subtitle;
- document.getElementById('createTitle').textContent=t.create;
- document.getElementById('promptLabel').textContent=t.prompt;
- document.getElementById('styleLabel').textContent=t.style;
- document.getElementById('formatLabel').textContent=t.format;
- document.getElementById('generateBtn').textContent=t.generate;
- document.getElementById('notice').textContent=t.notice;
- document.getElementById('studioTitle').textContent=t.studio;
- document.getElementById('guestTitle').textContent=t.guest;
- document.getElementById('guestNote').textContent=t.guestNote;
-}
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- if(id==='gallery')renderItems('galleryItems',false);
- if(id==='favorites')renderItems('favoriteItems',true);
-}
-function setupOptions(id){
- document.querySelectorAll('#'+id+' .chip').forEach(b=>{
-  b.onclick=()=>{
-   document.querySelectorAll('#'+id+' .chip').forEach(x=>x.classList.remove('active'));
-   b.classList.add('active');
-  };
- });
-}
-setupOptions('styles');setupOptions('formats');
 
-function getItems(){
- try{return JSON.parse(localStorage.getItem('dreamWorldItems')||'[]')}
- catch(e){return []}
+let lang=localStorage.getItem("dreamLanguage") || "en";
+let items=JSON.parse(localStorage.getItem("dreamItems") || "[]");
+
+function t(key){return translations[lang][key] || key;}
+
+function applyLanguage(){
+document.documentElement.lang=lang;
+document.getElementById("language").value=lang;
+const ids={
+eyebrow:"eyebrow",title:"title",subtitle:"subtitle",
+navHome:"home",navGallery:"gallery",navFavorites:"favorites",
+navProfile:"profile",navPro:"pro",createTitle:"createTitle",
+createDescription:"createDescription",promptLabel:"promptLabel",
+styleLabel:"styleLabel",generateBtn:"generate",clearBtn:"clear",
+notice:"notice",galleryTitle:"galleryTitle",
+galleryDescription:"galleryDescription",favoritesTitle:"favoritesTitle",
+favoritesDescription:"favoritesDescription",profileTitle:"profileTitle",
+guestText:"guestText",nameLabel:"nameLabel",saveProfile:"save",
+proTitle:"proTitle",proDescription:"proDescription",
+proStatus:"proStatus",footerText:"footer"
+};
+for(const [id,key] of Object.entries(ids)){
+document.getElementById(id).textContent=t(key);
 }
-function saveItems(items){
- localStorage.setItem('dreamWorldItems',JSON.stringify(items));
+document.getElementById("prompt").placeholder=t("placeholder");
+document.getElementById("guestName").placeholder=t("namePlaceholder");
+document.getElementById("styleBoth").textContent=t("both");
+document.getElementById("styleReal").textContent=t("realistic");
+document.getElementById("styleFantasy").textContent=t("fantasy");
+renderItems();
 }
-function generate(){
- const prompt=document.getElementById('prompt').value.trim();
- if(!prompt){alert('Please describe your image first.');return}
- alert('The AI image service is not connected yet. Your prompt is ready, but no image has been generated.');
+
+function saveItems(){
+localStorage.setItem("dreamItems",JSON.stringify(items));
 }
-function renderItems(id,favoritesOnly){
- const container=document.getElementById(id);
- const items=getItems().filter(x=>!favoritesOnly||x.favorite);
- if(!items.length){
-  container.innerHTML='<div class="empty">Your collection is empty for now.</div>';
-  return;
- }
- container.innerHTML=items.map(item=>`
- <div class="card">
- <div class="big-icon">✨</div>
- <p>${escapeHTML(item.prompt)}</p>
- <p>${escapeHTML(item.style)} · ${escapeHTML(item.format)}</p>
- <button class="chip" onclick="toggleFavorite('${item.id}')">${item.favorite?'♥':'♡'}</button>
- </div>`).join('');
+
+function renderItems(){
+const gallery=document.getElementById("galleryItems");
+const favorites=document.getElementById("favoriteItems");
+gallery.innerHTML="";
+favorites.innerHTML="";
+const makeCard=(item)=>{
+const card=document.createElement("div");
+card.className="item";
+const heading=document.createElement("strong");
+heading.textContent=t("idea");
+const p=document.createElement("p");
+p.textContent=item.prompt;
+const style=document.createElement("p");
+style.className="muted small";
+style.textContent=t(item.style);
+const fav=document.createElement("button");
+fav.className="secondary";
+fav.textContent=item.favorite?"★":"☆ "+t("favorite");
+fav.onclick=()=>{item.favorite=!item.favorite;saveItems();renderItems();};
+const del=document.createElement("button");
+del.className="secondary";
+del.textContent=t("remove");
+del.onclick=()=>{if(confirm(t("confirmRemove"))){items=items.filter(x=>x.id!==item.id);saveItems();renderItems();}};
+card.append(heading,p,style,fav,del);
+return card;
+};
+if(!items.length){
+const p=document.createElement("p");p.className="muted";p.textContent=t("emptyGallery");gallery.append(p);
+}else items.forEach(item=>gallery.append(makeCard(item)));
+const favItems=items.filter(x=>x.favorite);
+if(!favItems.length){
+const p=document.createElement("p");p.className="muted";p.textContent=t("emptyFavorites");favorites.append(p);
+}else favItems.forEach(item=>favorites.append(makeCard(item)));
 }
-function toggleFavorite(id){
- const items=getItems();
- const item=items.find(x=>x.id===id);
- if(item){item.favorite=!item.favorite;saveItems(items)}
- renderItems('favoriteItems',true);
- renderItems('galleryItems',false);
-}
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+
+document.getElementById("language").addEventListener("change",e=>{
+lang=e.target.value;
+localStorage.setItem("dreamLanguage",lang);
+applyLanguage();
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+["home","gallery","favorites","profile","pro"].forEach(page=>{
+document.getElementById(page+"Page").classList.toggle("hidden",page!==button.dataset.page);
+});
+});
+});
+
+document.getElementById("generateBtn").addEventListener("click",()=>{
+const prompt=document.getElementById("prompt").value.trim();
+if(!prompt){alert(t("enterPrompt"));return;}
+items.unshift({
+id:Date.now(),
+prompt,
+style:document.getElementById("style").value,
+favorite:false
+});
+saveItems();
+renderItems();
+alert(t("saved"));
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+document.getElementById("prompt").value="";
+});
+
+document.getElementById("saveProfile").addEventListener("click",()=>{
+const name=document.getElementById("guestName").value.trim();
+localStorage.setItem("dreamGuestName",name);
+document.getElementById("profileStatus").textContent=t("profileSaved");
+});
+
+document.getElementById("guestName").value=localStorage.getItem("dreamGuestName")||"";
+applyLanguage();
 </script>
 </body>
 </html>
