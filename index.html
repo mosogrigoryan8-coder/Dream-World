@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream World — WHAT IF</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080711;color:white;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  background-image:radial-gradient(ellipse at 80% 0%,#32145b55,transparent 45%);
+}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 6%;border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#a76aff}
+.tag{font-size:11px;color:#aaa;margin-top:5px;letter-spacing:3px}
+.menu{color:#c7a3ff;font-size:13px}
+main{max-width:850px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.1}
+h1 span{
+  background:linear-gradient(90deg,#bd80ff,#579bff);
+  -webkit-background-clip:text;color:transparent;
+}
+.subtitle{color:#aaa;margin:15px 0 35px;line-height:1.6}
+.panel{
+  background:linear-gradient(145deg,#191329,#100e1d);
+  border:1px solid #ffffff18;border-radius:22px;
+  padding:23px;margin-bottom:22px;
+  box-shadow:0 15px 50px #0005;
+}
+.label{font-size:13px;color:#c7b9df;margin-bottom:13px}
+textarea{
+  width:100%;height:115px;resize:vertical;
+  background:#090812;border:1px solid #ffffff20;
+  border-radius:13px;padding:15px;color:white;
+  font-size:15px;outline:none;
+}
+textarea:focus{border-color:#9b62ff}
+.options{display:flex;flex-wrap:wrap;gap:9px}
+.option{
+  background:#171323;border:1px solid #ffffff20;
+  color:#ccc;padding:11px 15px;border-radius:12px;
+  cursor:pointer;font-size:13px;
+}
+.option.active{background:#713bd755;border-color:#a66cff;color:white}
+.section{margin-top:22px}
+.generate{
+  width:100%;border:0;border-radius:14px;
+  padding:17px;font-size:16px;font-weight:bold;
+  color:white;cursor:pointer;margin-top:24px;
+  background:linear-gradient(100deg,#873df2,#397bfa);
+  box-shadow:0 8px 30px #713bd755;
+}
+.generate:active{transform:scale(.98)}
+.preview{
+  min-height:190px;border:1px dashed #ffffff30;
+  border-radius:17px;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:25px;
+  color:#aaa;line-height:1.7;
+  background:radial-gradient(circle,#29184766,#0d0b18);
+}
+footer{text-align:center;color:#666;font-size:12px;padding:25px}
+.notice{font-size:12px;color:#b99bea;margin-top:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="logo">WHAT <span>IF</span></div>
+    <div class="tag">DREAM WORLD</div>
+  </div>
+  <div class="menu">✦ AI CREATIVE STUDIO</div>
+</header>
+
+<main>
+  <h1>Imagine <span>Beyond Limits.</span></h1>
+  <p class="subtitle">Turn your imagination into extraordinary worlds.</p>
+
+  <section class="panel">
+    <div class="label">✦ DESCRIBE YOUR DREAM</div>
+    <textarea id="prompt" placeholder="Describe the image you want to create..."></textarea>
+
+    <div class="section">
+      <div class="label">CHOOSE YOUR STYLE</div>
+      <div class="options" id="styles">
+        <button class="option active">Realistic</button>
+        <button class="option">Fantasy</button>
+        <button class="option">3D</button>
+        <button class="option">Anime</button>
+        <button class="option">Cinematic</button>
+        <button class="option">Digital Art</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">IMAGE FORMAT</div>
+      <div class="options" id="formats">
+        <button class="option active">1:1</button>
+        <button class="option">16:9</button>
+        <button class="option">9:16</button>
+      </div>
+    </div>
+
+    <button class="generate" onclick="generate()">✦ CREATE YOUR WORLD</button>
+    <p class="notice">AI generation service is not connected yet. Your creative studio interface is ready for the next step.</p>
+  </section>
+
+  <section class="panel">
+    <div class="label">YOUR CREATIVE SPACE</div>
+    <div class="preview" id="preview">
+      ✧<br> Your creations will appear here<br>
+      <small>Dream something extraordinary.</small>
+    </div>
+  </section>
+</main>
+
+<footer>WHAT IF © 2026 · DREAM WORLD</footer>
+
+<script>
+function setupOptions(id){
+  document.querySelectorAll("#"+id+" .option").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("#"+id+" .option")
+        .forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+}
+setupOptions("styles");
+setupOptions("formats");
+
+function generate(){
+  const prompt=document.getElementById("prompt").value.trim();
+  if(!prompt){
+    alert("Please describe your dream first!");
+    return;
+  }
+  alert("Your design is ready for AI integration. The image generation service is not connected yet.");
+}
+</script>
+</body>
+</html>
